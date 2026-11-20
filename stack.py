@@ -19,3 +19,14 @@ class stack:
     def isFull(self, size):
         return self.top == size - 1
 
+
+def pre(op1, op2):  # op2 -> عملگر بالای پشته
+
+    priority = {"^": 3, "*": 2, "/": 2, "+": 1, "-": 1}
+    if op1 == "(":
+        return True
+    if op2 == "(":
+        return True
+    if priority[op1] > priority[op2]:
+        return True
+    return False
