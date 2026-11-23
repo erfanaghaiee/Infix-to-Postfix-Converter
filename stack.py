@@ -35,25 +35,6 @@ def pre(op1, op2):  # op2 -> عملگر بالای پشته
     return priority[op1] > priority[op2]
 
 
-"""
-expression = str(input("enter your Infix Expression"))
-ops = stack() # پشته عملوندی
-opts = stack() # پشته عملگری
-operators = ["*" , "+" , "^" , "-" , "/"]
-for i in expression:
-    if i in operators: #عملگر باشد
-        if opts.top == -1:
-            opts.push(i)
-        elif pre(i , opts.elements[opts.top]):
-            opts.push(i)
-        else:
-            op2 = ops.pop()
-            op1 = ops.pop()
-            opt = opts.pop()
-            ops.push(f"{op1}{op2}{opt}")
-    else: #عملوند باشد
-        ops.push(i)
-"""
 expression = input("Enter your Infix Expression: ")
 tokens = re.findall(r"\d+|[a-zA-Z]+|[()+*/^-]", expression)
 ops = stack()
@@ -81,7 +62,7 @@ def convert():
                 op2 = ops.pop()
                 op1 = ops.pop()
 
-                ops.push(f"{op1}{op2}{opt}")
+                ops.push(f"{op1} {op2} {opt}")
 
             if opts.top == -1:
                 raise ValueError("Unmatched parentheses")
@@ -97,7 +78,7 @@ def convert():
                 op2 = ops.pop()
                 op1 = ops.pop()
 
-                ops.push(f"{op1}{op2}{opt}")
+                ops.push(f"{op1} {op2} {opt}")
 
             opts.push(i)
 
@@ -116,7 +97,7 @@ def convert():
         op2 = ops.pop()
         op1 = ops.pop()
 
-        ops.push(f"{op1}{op2}{opt}")
+        ops.push(f"{op1} {op2} {opt}")
 
     if ops.top != 0:
         raise ValueError("Invalid expression")
@@ -124,4 +105,23 @@ def convert():
     return ops.pop()
 
 
-print("Postfix:", convert())
+operations = {
+    "+": lambda x, y: x + y,
+    "-": lambda x, y: x - y,
+    "*": lambda x, y: x * y,
+    "/": lambda x, y: x / y,
+    "^": lambda x, y: x**y,
+}
+postfix_form = convert()
+print("Postfix:", postfix_form)
+postfix_stack = stack()
+postfix_tokens = postfix_form.split()
+for i in postfix_tokens:
+    if i not in operations:
+        postfix_stack.push(float(i))
+    else:
+        op2 = postfix_stack.pop()
+        op1 = postfix_stack.pop()
+        postfix_stack.push(operations[i](op1, op2))
+result = postfix_stack.pop()
+print("result :", result)
