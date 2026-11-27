@@ -112,16 +112,24 @@ operations = {
     "/": lambda x, y: x / y,
     "^": lambda x, y: x**y,
 }
-postfix_form = convert()
-print("Postfix:", postfix_form)
-postfix_stack = stack()
-postfix_tokens = postfix_form.split()
-for i in postfix_tokens:
-    if i not in operations:
-        postfix_stack.push(float(i))
-    else:
-        op2 = postfix_stack.pop()
-        op1 = postfix_stack.pop()
-        postfix_stack.push(operations[i](op1, op2))
-result = postfix_stack.pop()
-print("result :", result)
+
+try:
+    postfix_form = convert()
+    print("Postfix:", postfix_form)
+    postfix_stack = stack()
+    postfix_tokens = postfix_form.split()
+    for i in postfix_tokens:
+        if i not in operations:
+            postfix_stack.push(float(i))
+        else:
+            op2 = postfix_stack.pop()
+            op1 = postfix_stack.pop()
+            postfix_stack.push(operations[i](op1, op2))
+
+    if postfix_stack.top != 0:
+        raise ValueError("Invalid postfix expression")
+
+    result = postfix_stack.pop()
+    print("result :", result)
+except (ValueError, IndexError, ZeroDivisionError):
+    print("the postfix expression cannot be evaluated")
